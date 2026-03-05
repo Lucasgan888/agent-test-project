@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Coding Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <section class="gradient-bg flex items-center justify-center px-4 py-16 sm:px-6 lg:px-8">
+        <div class="max-w-2xl w-full text-center">
+            <div class="glass-card rounded-2xl p-8 sm:p-12">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+                    Agent Coding Test
+                </h1>
+                <p class="text-lg sm:text-xl text-white/80 mb-8 max-w-lg mx-auto">
+                    Build, test, and deploy your AI agents with confidence. Start your journey today.
+                </p>
+                <button 
+                    id="ctaBtn"
+                    class="btn-glow bg-white text-indigo-600 font-semibold px-8 py-4 rounded-full text-lg transition-all duration-300 hover:bg-opacity-90"
+                >
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const ctaBtn = document.getElementById('ctaBtn');
+        
+        ctaBtn.addEventListener('click', () => {
+            ctaBtn.textContent = 'Coming Soon!';
+            ctaBtn.disabled = true;
+            ctaBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                ctaBtn.textContent = 'Get Started';
+                ctaBtn.disabled = false;
+                ctaBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
